@@ -1,28 +1,22 @@
-# Solana DEX Arbitrage Bot
+# ⚡ Solana Arbitrage Bot
 
-A Python async bot that scans for price discrepancies across Solana DEXes
-(Raydium, Orca, Meteora, etc.) via the **Jupiter Swap API** and
-executes round-trip trades when the spread exceeds fees + your profit threshold.
+**An experimental Python bot for crypto tinkerers that watches prices on Solana exchanges and looks for the same token selling at different prices.** Arbitrage means buying where something is cheaper and selling where it is more expensive.
 
----
+> ⚠️ Experimental. Crypto trading carries substantial risk of loss. Start in dry-run mode (the default), which only logs what it would do.
 
-## How It Works
+## 💡 Why it matters
 
-```
-For each pair (e.g. SOL/USDC) on the configured poll interval:
+Crypto prices can differ slightly between exchanges for a moment. This bot checks those gaps automatically and shows whether a round trip would have made money after fees, without you watching charts.
 
-  Leg 1: 50 USDC → X SOL   ← Jupiter routes via cheapest DEX
-  Leg 2: X SOL  → Y USDC   ← Jupiter routes via most expensive DEX
+## ✅ What it does
 
-  If Y > 50 USDC + threshold → execute both legs → profit
-```
+- 🔎 **Scans trading pairs** such as SOL/USDC on a timer.
+- 🧭 **Uses the Jupiter Swap API**, a service that finds routes across Solana exchanges (DEXes, decentralized exchanges) such as Raydium, Orca, and Meteora.
+- 🔁 **Checks a round trip:** prices buying the token, then selling it back, and compares the result with fees and your profit threshold.
+- 🛡️ **Applies risk limits:** a cap per trade, a daily loss limit that pauses the bot, and a slippage limit (how far the price may move while a trade fills).
+- 🧪 **Dry-run by default:** logs opportunities without trading until you turn live trading on.
 
-Jupiter automatically finds the best DEX for each direction, so the spread
-between venues is captured without you needing to target specific pools.
-
----
-
-## Setup
+## 🚀 How to try it
 
 ### 1. Install dependencies
 
@@ -45,8 +39,7 @@ cp .env.example .env
 python main.py
 ```
 
-On the public Jupiter Lite API, start with one pair and a slower poll interval
-to avoid rate limits:
+On the public Jupiter Lite API, start with one pair and a slower poll interval to avoid rate limits:
 
 ```bash
 ARB_PAIRS=SOL/USDC POLL_INTERVAL_S=10 python main.py
@@ -66,9 +59,22 @@ Once you've watched dry-run for a few hours and are comfortable:
 DRY_RUN=false python main.py
 ```
 
----
+## 🔧 For developers
 
-## Configuration
+### How it works
+
+```
+For each pair (e.g. SOL/USDC) on the configured poll interval:
+
+  Leg 1: 50 USDC → X SOL   ← Jupiter routes via cheapest DEX
+  Leg 2: X SOL  → Y USDC   ← Jupiter routes via most expensive DEX
+
+  If Y > 50 USDC + threshold → execute both legs → profit
+```
+
+Jupiter automatically finds the best DEX for each direction, so the spread between venues is captured without you needing to target specific pools.
+
+### Configuration
 
 Edit `config.py` to tune:
 
@@ -145,3 +151,8 @@ Jito docs: https://jito-labs.gitbook.io/mev/searcher-resources/bundles
 Crypto trading carries substantial risk of loss. Meme coins are especially
 volatile and illiquid. Run in dry-run mode extensively before committing real
 capital. Never risk funds you can't afford to lose.
+
+
+---
+
+🏷️ **Keywords:** Solana, arbitrage, crypto trading bot, DeFi, decentralized exchange, Jupiter API, Python, asyncio, algorithmic trading
