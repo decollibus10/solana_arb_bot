@@ -1,6 +1,6 @@
 # ⚡ Solana Arbitrage Bot
 
-**An experimental Python bot for crypto tinkerers that watches prices on Solana exchanges and looks for the same token selling at different prices.** Arbitrage means buying where something is cheaper and selling where it is more expensive.
+**An experimental Python bot for developers exploring cryptocurrency markets that watches prices on Solana exchanges and looks for the same token selling at different prices.** Arbitrage means buying where something is cheaper and selling where it is more expensive.
 
 > ⚠️ Experimental. Crypto trading carries substantial risk of loss. Start in dry-run mode (the default), which only logs what it would do.
 
@@ -10,13 +10,13 @@ Crypto prices can differ slightly between exchanges for a moment. This bot check
 
 ## ✅ What it does
 
-- 🔎 **Scans trading pairs** such as SOL/USDC on a timer.
-- 🧭 **Uses the Jupiter Swap API**, a service that finds routes across Solana exchanges (DEXes, decentralized exchanges) such as Raydium, Orca, and Meteora.
-- 🔁 **Checks a round trip:** prices buying the token, then selling it back, and compares the result with fees and your profit threshold.
-- 🛡️ **Applies risk limits:** a cap per trade, a daily loss limit that pauses the bot, and a slippage limit (how far the price may move while a trade fills).
-- 🧪 **Dry-run by default:** logs opportunities without trading until you turn live trading on.
+- **Scans trading pairs** such as SOL/USDC on a timer.
+- **Uses the Jupiter Swap API**, a service that finds routes across Solana exchanges (DEXes, decentralized exchanges) such as Raydium, Orca, and Meteora.
+- **Checks a round trip:** prices buying the token, then selling it back, and compares the result with fees and your profit threshold.
+- **Applies risk limits:** a cap per trade, a daily loss limit that pauses the bot, and a slippage limit (how far the price may move while a trade fills).
+- **Dry-run by default:** logs opportunities without trading until you turn live trading on.
 
-## 🚀 How to try it
+## How to try it
 
 ### 1. Install dependencies
 
@@ -59,7 +59,7 @@ Once you've watched dry-run for a few hours and are comfortable:
 DRY_RUN=false python main.py
 ```
 
-## 🔧 For developers
+## For developers
 
 ### How it works
 
@@ -155,4 +155,4 @@ capital. Never risk funds you can't afford to lose.
 
 ---
 
-🏷️ **Keywords:** Solana, arbitrage, crypto trading bot, DeFi, decentralized exchange, Jupiter API, Python, asyncio, algorithmic trading
+**Keywords:** Solana, arbitrage, crypto trading bot, DeFi, decentralized exchange, Jupiter API, Python, asyncio, algorithmic trading
